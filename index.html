@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio — GOVINDARAJAN </title>
+ <link rel="icon" type="image/png" sizes="32x32" href="portfolio.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}  
+body{font-family:'Cabinet Grotesk',sans-serif;background:#030508;color:#e8eeff;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#030508}
+::-webkit-scrollbar-thumb{background:linear-gradient(to bottom,#7c3aed,#06b6d4);border-radius:4px}
+
+.cur{position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference}
+.cur-dot{width:8px;height:8px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.cur-ring{width:40px;height:40px;border:1.5px solid rgba(255,255,255,0.5);border-radius:50%;transform:translate(-50%,-50%);transition:all .12s linear}
+
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora-blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.18;animation:auroraFloat linear infinite}
+.ab1{width:900px;height:900px;background:radial-gradient(#7c3aed,#4f46e5);top:-300px;left:-200px;animation-duration:20s}
+.ab2{width:700px;height:700px;background:radial-gradient(#06b6d4,#0891b2);bottom:-200px;right:-100px;animation-duration:25s;animation-delay:-8s}
+.ab3{width:500px;height:500px;background:radial-gradient(#f59e0b,#ec4899);top:40%;left:50%;animation-duration:18s;animation-delay:-12s}
+.ab4{width:400px;height:400px;background:radial-gradient(#10b981,#06b6d4);top:20%;right:20%;animation-duration:22s;animation-delay:-5s}
+@keyframes auroraFloat{
+  0%{transform:translate(0,0) scale(1) rotate(0deg)}
+  25%{transform:translate(60px,-80px) scale(1.1) rotate(90deg)}
+  50%{transform:translate(-40px,60px) scale(0.9) rotate(180deg)}
+  75%{transform:translate(80px,40px) scale(1.05) rotate(270deg)}
+  100%{transform:translate(0,0) scale(1) rotate(360deg)}
+}
+
+.grid-overlay{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.03;
+  background-image:linear-gradient(rgba(124,58,237,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,0.5) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap{position:relative;z-index:2}
+.container{max-width:1160px;margin:0 auto;padding:0 40px}
+
+.glass{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(20px);border-radius:20px;}
+.glass-strong{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(32px);border-radius:24px;}
+
+.display{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;letter-spacing:-0.04em;line-height:0.95}
+.serif{font-family:'Instrument Serif',serif;font-style:italic}
+.mono{font-family:'JetBrains Mono',monospace}
+
+.grad-text{background:linear-gradient(135deg,#a78bfa 0%,#06b6d4 50%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.grad-text-2{background:linear-gradient(135deg,#f59e0b 0%,#ec4899 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.btn-holo{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 32px;border-radius:14px;border:none;cursor:pointer;
+  font-family:'Cabinet Grotesk',sans-serif;font-size:0.9rem;font-weight:700;
+  text-decoration:none;
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+  color:#fff;position:relative;overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+  box-shadow:0 4px 24px rgba(124,58,237,0.4);
+}
+.btn-holo::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);opacity:0;transition:opacity .3s;}
+.btn-holo:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(124,58,237,0.6)}
+.btn-holo:hover::before{opacity:1}
+
+.btn-outline{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 32px;border-radius:14px;
+  font-family:'Cabinet Grotesk',sans-serif;font-size:0.9rem;font-weight:700;
+  text-decoration:none;color:#e8eeff;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  transition:all .25s;cursor:pointer;
+}
+.btn-outline:hover{background:rgba(255,255,255,0.1);border-color:rgba(124,58,237,0.6);transform:translateY(-2px)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .4s,box-shadow .4s;}
+.nav.solid{background:rgba(3,5,8,0.85);backdrop-filter:blur(24px);box-shadow:0 1px 0 rgba(124,58,237,0.2);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px;padding:0 40px;max-width:1200px;margin:0 auto;}
+.nav-logo{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:-0.04em;text-decoration:none;background:linear-gradient(135deg,#a78bfa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-items{display:flex;gap:4px;list-style:none}
+.nav-item a{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,238,255,0.5);text-decoration:none;padding:8px 16px;border-radius:10px;transition:color .25s,background .25s;position:relative;}
+.nav-item a:hover,.nav-item a.active{color:#a78bfa;background:rgba(124,58,237,0.1)}
+.nav-item a.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:16px;height:2px;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:2px;}
+.nav-cta{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:0.85rem;padding:10px 24px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;box-shadow:0 2px 16px rgba(124,58,237,0.4);transition:all .25s;text-decoration:none;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(124,58,237,0.6)}
+
+section{padding:120px 0;position:relative}
+
+.s-label{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:#7c3aed;margin-bottom:16px;}
+.s-label::before{content:'';width:28px;height:1px;background:linear-gradient(90deg,#7c3aed,#06b6d4)}
+.s-title{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:clamp(2.4rem,4.5vw,3.8rem);letter-spacing:-0.04em;color:#f0f4ff;line-height:1.05;margin-bottom:60px;}
+.s-title em{font-family:'Instrument Serif',serif;font-style:italic;background:linear-gradient(135deg,#a78bfa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+#home{min-height:100vh;display:flex;align-items:center;padding-top:70px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:#a78bfa;margin-bottom:28px;padding:8px 18px;border-radius:100px;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.25);}
+.hero-tag-dot{width:6px;height:6px;background:#a78bfa;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,0.6)}50%{box-shadow:0 0 0 6px rgba(167,139,250,0)}}
+.hero-h1{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:clamp(3.2rem,8vw,7rem);letter-spacing:-0.05em;line-height:0.92;color:#f0f4ff;margin-bottom:24px;}
+.hero-sub{font-size:1.1rem;color:rgba(232,238,255,0.55);max-width:500px;line-height:1.75;margin-bottom:44px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px}
+.hero-scroll{display:flex;align-items:center;gap:16px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,238,255,0.3);}
+.hero-scroll-line{width:60px;height:1px;background:linear-gradient(90deg,rgba(124,58,237,0.6),transparent)}
+
+.hero-right{display:flex;justify-content:center;align-items:center}
+.hero-card{width:340px;padding:32px;border-radius:28px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(32px);position:relative;overflow:hidden;}
+.hero-card::before{content:'';position:absolute;inset:-1px;border-radius:28px;z-index:-1;background:linear-gradient(135deg,rgba(124,58,237,0.5),rgba(6,182,212,0.3),rgba(52,211,153,0.2));filter:blur(1px);}
+.hc-avatar{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:1.8rem;color:#fff;margin-bottom:20px;box-shadow:0 8px 32px rgba(124,58,237,0.5);}
+.hc-name{font-weight:800;font-size:1.2rem;color:#f0f4ff;margin-bottom:4px}
+.hc-role{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:#7c3aed;margin-bottom:24px}
+.hc-divider{height:1px;background:linear-gradient(90deg,rgba(124,58,237,0.4),rgba(6,182,212,0.4),transparent);margin-bottom:20px}
+.hc-stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.hc-stat{background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.15);border-radius:12px;padding:12px 8px;text-align:center}
+.hc-stat-n{font-weight:900;font-size:1.3rem;background:linear-gradient(135deg,#a78bfa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hc-stat-l{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;color:rgba(232,238,255,0.4);text-transform:uppercase;margin-top:2px}
+.hc-skills{display:flex;flex-wrap:wrap;gap:6px}
+.hc-skill{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.06em;padding:5px 12px;border-radius:8px;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);color:#67e8f9;}
+.hc-badge{position:absolute;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:10px 14px;backdrop-filter:blur(16px);font-family:'JetBrains Mono',monospace;font-size:0.65rem;display:flex;align-items:center;gap:8px;color:#f0f4ff;box-shadow:0 8px 32px rgba(0,0,0,0.3);}
+.hc-badge-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-bio p{color:rgba(232,238,255,0.6);line-height:1.85;font-size:1.02rem;margin-bottom:20px}
+.about-bio p strong{color:#e8eeff;font-weight:700}
+.about-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.a-stat{padding:24px 20px;border-radius:16px;background:rgba(124,58,237,0.07);border:1px solid rgba(124,58,237,0.15);transition:border-color .3s,transform .3s;}
+.a-stat:hover{border-color:rgba(124,58,237,0.4);transform:translateY(-3px)}
+.a-stat-n{font-weight:900;font-size:2.2rem;letter-spacing:-0.04em;background:linear-gradient(135deg,#a78bfa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.a-stat-l{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(232,238,255,0.35);margin-top:4px}
+
+.skill-list{display:flex;flex-direction:column;gap:16px}
+.skill-row{}
+.skill-top{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;color:rgba(232,238,255,0.5);margin-bottom:8px}
+.skill-top span:last-child{color:#a78bfa}
+.skill-track{height:3px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.skill-bar{height:100%;border-radius:4px;width:0;background:linear-gradient(90deg,#7c3aed,#06b6d4);transition:width 1.8s cubic-bezier(0.23,1,0.32,1);}
+.skill-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.s-badge{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.06em;padding:6px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(232,238,255,0.5);transition:all .25s;cursor:default;}
+.s-badge:hover{border-color:rgba(124,58,237,0.5);color:#a78bfa;background:rgba(124,58,237,0.08)}
+
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj-card{border-radius:20px;overflow:hidden;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:transform .35s cubic-bezier(0.23,1,0.32,1),border-color .3s,box-shadow .35s;cursor:pointer;}
+.proj-card:hover{transform:translateY(-10px);border-color:rgba(124,58,237,0.5);box-shadow:0 24px 60px rgba(124,58,237,0.2)}
+.proj-thumb{aspect-ratio:16/10;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.proj-img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(0.23,1,0.32,1);display:block;}
+.proj-card:hover .proj-img{transform:scale(1.08)}
+.proj-emoji{font-size:3.8rem;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));transition:transform .4s;z-index:1;position:relative}
+.proj-card:hover .proj-emoji{transform:scale(1.15)}
+.proj-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(3,5,8,0.8);backdrop-filter:blur(8px);opacity:0;transition:opacity .3s;z-index:2;}
+.proj-card:hover .proj-overlay{opacity:1}
+.p-btn{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:9px 18px;border-radius:10px;transition:all .2s;}
+.p-btn-solid{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;border:none}
+.p-btn-ghost{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.2);color:#e8eeff}
+.p-btn:hover{transform:scale(1.05)}
+.proj-body{padding:22px 22px 24px}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.proj-tag{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:3px 9px;border-radius:6px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);color:#a78bfa;}
+.proj-name{font-weight:800;font-size:1.05rem;color:#f0f4ff;margin-bottom:8px;letter-spacing:-0.02em}
+.proj-desc{font-size:0.85rem;color:rgba(232,238,255,0.45);line-height:1.65;margin-bottom:18px}
+.proj-foot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06)}
+.proj-year{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:rgba(232,238,255,0.25)}
+.proj-arrow{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(232,238,255,0.3);font-size:0.85rem;transition:all .3s;}
+.proj-card:hover .proj-arrow{border-color:#7c3aed;color:#a78bfa;background:rgba(124,58,237,0.1);transform:rotate(-45deg)}
+
+/* ── Certs ── */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert-card{padding:24px 20px;border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);display:flex;align-items:flex-start;gap:16px;position:relative;overflow:hidden;transition:all .35s cubic-bezier(0.23,1,0.32,1);cursor:pointer;}
+.cert-card:hover{border-color:rgba(124,58,237,0.4);transform:translateY(-6px);box-shadow:0 16px 48px rgba(124,58,237,0.15)}
+.cert-glow{position:absolute;inset:-50%;background:radial-gradient(circle,rgba(124,58,237,0.07) 0%,transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none;}
+.cert-card:hover .cert-glow{opacity:1}
+.cert-ico{width:48px;height:48px;border-radius:14px;flex-shrink:0;background:rgba(20,20,30,0.6);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:transform .3s;overflow:hidden;padding:6px;}
+.cert-card:hover .cert-ico{transform:scale(1.1) rotate(-5deg)}
+.cert-ico img{width:100%;height:100%;object-fit:contain;display:block;}
+.cert-info{}
+.cert-badge-pill{font-family:'JetBrains Mono',monospace;font-size:0.56rem;letter-spacing:0.12em;text-transform:uppercase;padding:3px 9px;border-radius:6px;display:inline-block;margin-bottom:8px;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);color:#67e8f9;}
+.cert-name{font-weight:800;font-size:0.9rem;color:#f0f4ff;margin-bottom:4px;line-height:1.3}
+.cert-issuer{font-size:0.78rem;color:rgba(232,238,255,0.4);margin-bottom:6px}
+.cert-yr{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:rgba(232,238,255,0.2)}
+.cert-zoom-hint{position:absolute;bottom:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;color:rgba(167,139,250,0.5);opacity:0;transition:opacity .3s;text-transform:uppercase;}
+.cert-card:hover .cert-zoom-hint{opacity:1}
+
+/* ── LIGHTBOX ── */
+.lb-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(3,5,8,0.92);
+  backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  padding:24px;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s cubic-bezier(0.23,1,0.32,1);
+}
+.lb-overlay.open{opacity:1;pointer-events:all}
+
+.lb-topbar{
+  width:100%;max-width:860px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.lb-cert-info{display:flex;align-items:center;gap:14px}
+.lb-cert-ico{width:38px;height:38px;border-radius:10px;background:rgba(20,20,30,0.8);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px;flex-shrink:0}
+.lb-cert-ico img{width:100%;height:100%;object-fit:contain}
+.lb-cert-name{font-weight:800;font-size:0.95rem;color:#f0f4ff;line-height:1.2}
+.lb-cert-sub{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:rgba(232,238,255,0.35);margin-top:3px}
+
+.lb-controls{display:flex;align-items:center;gap:8px}
+.lb-btn{
+  width:38px;height:38px;border-radius:11px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.06);
+  color:#e8eeff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:1rem;
+  transition:all .2s;
+  flex-shrink:0;
+}
+.lb-btn:hover{background:rgba(124,58,237,0.25);border-color:rgba(124,58,237,0.5);color:#a78bfa}
+.lb-btn.close-btn:hover{background:rgba(220,50,50,0.3);border-color:rgba(220,50,50,0.5);color:#fca5a5}
+.lb-zoom-pct{
+  font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;
+  color:rgba(232,238,255,0.45);min-width:52px;text-align:center;
+}
+
+.lb-stage{
+  width:100%;max-width:860px;
+  max-height:68vh;
+  overflow:auto;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.03);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.lb-stage::-webkit-scrollbar{width:5px;height:5px}
+.lb-stage::-webkit-scrollbar-track{background:transparent}
+.lb-stage::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.4);border-radius:4px}
+
+.lb-img{
+  display:block;
+  border-radius:14px;
+  transition:width .25s cubic-bezier(0.23,1,0.32,1),height .25s cubic-bezier(0.23,1,0.32,1);
+  user-select:none;
+}
+.lb-placeholder{
+  width:560px;max-width:90vw;
+  min-height:320px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  padding:40px 24px;text-align:center;
+}
+.lb-placeholder-icon{
+  width:64px;height:64px;border-radius:18px;
+  background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+}
+.lb-placeholder-title{font-weight:800;font-size:1.1rem;color:#f0f4ff}
+.lb-placeholder-sub{font-size:0.82rem;color:rgba(232,238,255,0.35);line-height:1.7;max-width:340px}
+.lb-placeholder-code{
+  font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;
+  background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);
+  color:#a78bfa;padding:6px 14px;border-radius:8px;
+}
+
+.lb-footer{
+  font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;
+  color:rgba(232,238,255,0.2);text-align:center;
+}
+
+.lb-nav-prev,.lb-nav-next{
+  position:absolute;top:50%;
+  width:44px;height:44px;border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(10,10,20,0.7);
+  backdrop-filter:blur(12px);
+  color:#e8eeff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  transform:translateY(-50%);
+  transition:all .2s;z-index:10;
+}
+.lb-nav-prev{left:-22px}
+.lb-nav-next{right:-22px}
+.lb-nav-prev:hover,.lb-nav-next:hover{background:rgba(124,58,237,0.3);border-color:rgba(124,58,237,0.5)}
+
+.lb-dots{display:flex;gap:6px;align-items:center}
+.lb-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.18);transition:all .25s;cursor:pointer}
+.lb-dot.active{background:#a78bfa;width:18px;border-radius:4px}
+
+@keyframes lb-in{from{transform:scale(0.93);opacity:0}to{transform:scale(1);opacity:1}}
+.lb-overlay.open .lb-stage{animation:lb-in .32s cubic-bezier(0.23,1,0.32,1)}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+.c-info h3{font-weight:800;font-size:1.5rem;color:#f0f4ff;margin-bottom:14px;letter-spacing:-0.02em}
+.c-info p{color:rgba(232,238,255,0.45);line-height:1.8;margin-bottom:32px;font-size:0.98rem}
+.c-links{display:flex;flex-direction:column;gap:10px}
+.c-link{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;text-decoration:none;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:#e8eeff;font-size:0.9rem;transition:all .25s;}
+.c-link:hover{border-color:rgba(124,58,237,0.4);color:#a78bfa;transform:translateX(6px)}
+.c-link-icon{width:34px;height:34px;border-radius:10px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.c-form{padding:36px;border-radius:24px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(24px);display:flex;flex-direction:column;gap:18px;}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f-group{display:flex;flex-direction:column;gap:8px}
+.f-label{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(232,238,255,0.35)}
+.f-input,.f-textarea{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:#e8eeff;padding:13px 16px;border-radius:12px;font-family:'Cabinet Grotesk',sans-serif;font-size:0.95rem;outline:none;transition:border-color .3s,box-shadow .3s;resize:none;width:100%;}
+.f-input:focus,.f-textarea:focus{border-color:rgba(124,58,237,0.6);box-shadow:0 0 0 3px rgba(124,58,237,0.12)}
+.f-input::placeholder,.f-textarea::placeholder{color:rgba(232,238,255,0.2)}
+.f-success{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.06em;color:#34d399;text-align:center;padding:10px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);border-radius:10px;display:none;}
+.f-success.show{display:block;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.footer{padding:28px 40px;border-top:1px solid rgba(255,255,255,0.06);text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;color:rgba(232,238,255,0.2);}
+.footer span{background:linear-gradient(135deg,#a78bfa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;}
+
+.s2t{position:fixed;bottom:28px;right:28px;z-index:900;width:44px;height:44px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(124,58,237,0.5);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;font-size:1.1rem;}
+.s2t.show{opacity:1;transform:translateY(0)}
+.s2t:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(124,58,237,0.7)}
+
+.fade-up{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(0.23,1,0.32,1),transform .8s cubic-bezier(0.23,1,0.32,1)}
+.fade-right{opacity:0;transform:translateX(32px);transition:opacity .8s cubic-bezier(0.23,1,0.32,1),transform .8s cubic-bezier(0.23,1,0.32,1)}
+.fade-up.vis,.fade-right.vis{opacity:1;transform:none}
+
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .cert-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr;gap:48px}
+  .lb-nav-prev{left:4px}.lb-nav-next{right:4px}
+}
+@media(max-width:768px){
+  .proj-grid,.cert-grid{grid-template-columns:1fr}
+  .form-row2{grid-template-columns:1fr}
+  .nav-items{display:none}
+  .nav-cta{display:none}
+  .container{padding:0 20px}
+  .nav-inner{padding:0 20px}
+  section{padding:80px 0}
+  .lb-nav-prev,.lb-nav-next{display:none}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+const NAV_ITEMS = ['Home','About','Projects','Certifications','Contact'];
+
+const SKILLS = [
+  {name:'HTML & CSS / Tailwind',pct:95},{name:'Node.js / Express',pct:60},
+  {name:'React / Next.js',pct:52},{name:'JavaScript / TypeScript',pct:70},
+  {name:'MongoDB / PostgreSQL',pct:75},{name:'Figma / UI Design',pct:90},
+];
+
+const SKILL_BADGES = ['Html&Tailwindcss','React','Next.js','JavaScript','Node.js','MongoDB','SQL','Figma','Docker','AWS','Git','Github','Python','django'];
+
+const PROJECTS = [
+  {
+    name:'protect-earth-environment UI',
+    desc:'Futuristic UI kit with glowing components, animations, and immersive design.',
+    tags:['Html','Tailwindcss','Design layout'],
+    imgSrc:'Digital nature.jpg',
+    bg:'linear-gradient(135deg,#0d0d2b 0%,#1a1a4e 60%,#0a0a1e 100%)',
+    year:'2024',
+    live:'https://protect-earth-environment.netlify.app/',
+    github:'https://github.com/Govindarajan13/protect-earth-environment.git'
+  },
+  {
+    name:'Virtual Study Group Finder',
+    desc:'Real-time study group matching with live chat, scheduling & MongoDB backend.',
+    tags:['Next.js','MongoDB','WebSocket'],
+    imgSrc:'virtual.jpg',
+    bg:'linear-gradient(135deg,#001a0d 0%,#003d1a 60%,#001208 100%)',
+    year:'2024',
+    live:'https://virtual-study-finder.netlify.app/home',
+    github:'https://github.com/Govindarajan13/virtual-study-finder.git'
+  },
+  {
+    name:'skin cancer detection',
+    desc:'Multi-model conversational AI with persistent history and streaming responses.',
+    tags:['Node.js','OpenAI','Redis'],
+    imgSrc:'skin.png',
+    bg:'linear-gradient(135deg,#12001a 0%,#2d0040 60%,#0d0012 100%)',
+    year:'2026',
+    live:'https://your-live-demo-link.com',
+    github:'https://github.com/Govindarajan13/Skin-Cancer-detection.git'
+  },
+];
+
+const CERT_ICONS = {
+  swayam:     'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/SWAYAM_logo.png/320px-SWAYAM_logo.png',
+  udemy:      'https://www.svgrepo.com/show/303384/udemy-logo.svg',
+  nextfuture: 'https://placehold.co/48x48/0ea5e9/ffffff?text=NF',
+  gfg:        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/GeeksforGeeks.svg/320px-GeeksforGeeks.svg.png',
+  mindluster: 'https://placehold.co/48x48/6366f1/ffffff?text=ML',
+  ztm:        'https://placehold.co/48x48/e94560/ffffff?text=ZTM',
+};
+
+/*
+  ============================================================
+  ADD YOUR CERTIFICATE IMAGE URLs BELOW in the certImg field.
+  You can use:
+    - A direct image URL (https://...)
+    - A hosted image on Google Drive, Cloudinary, Imgur, etc.
+  Leave certImg as '' to show a placeholder until you add it.
+  ============================================================
+*/
+const CERTS = [
+  {
+    iconKey:'swayam', badge:'Verified',
+    name:'Programming in Python', issuer:'Swayam', year:'2025',
+    certImg:'swayam.jpg' // e.g. 'https://i.imgur.com/yourimage.jpg'
+  },
+  {
+    iconKey:'udemy', badge:'Certified',
+    name:'SQL', issuer:'Udemy', year:'2025',
+    certImg:'udemy sql_page-0001.jpg'
+  },
+  {
+    iconKey:'nextfuture', badge:'Completed',
+    name:'Full Stack Development Internship', issuer:'Next Future Technology Pvt', year:'2025',
+    certImg:'Internship Letter certification.jpg'
+  },
+  {
+    iconKey:'gfg', badge:'Certified',
+    name:'Python', issuer:'GeeksforGeeks', year:'2024',
+    certImg:'geekforpython certifi_page-0001.jpg'
+  },
+  {
+    iconKey:'mindluster', badge:'Completed',
+    name:'Introduction to Java', issuer:'Mindluster', year:'2024',
+    certImg:'java Intro.jpg'
+  },
+  {
+    iconKey:'ibm', badge:'Certified',
+    name:'Artificial intelligence', issuer:'IBM', year:'2023',
+    certImg:'IBM1.jpg'
+  },
+];
+
+function useReveal(ref, options = {}) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setVisible(true); obs.disconnect(); }
+    }, { threshold: 0.12, ...options });
+    obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
+  return visible;
+}
+
+function Cursor() {
+  const dot  = useRef(null);
+  const ring = useRef(null);
+  const pos  = useRef({x:0,y:0});
+  const ring_pos = useRef({x:0,y:0});
+  useEffect(() => {
+    const move = e => {
+      pos.current = {x: e.clientX, y: e.clientY};
+      if (dot.current) { dot.current.style.left = e.clientX+'px'; dot.current.style.top = e.clientY+'px'; }
+    };
+    const animate = () => {
+      ring_pos.current.x += (pos.current.x - ring_pos.current.x) * 0.14;
+      ring_pos.current.y += (pos.current.y - ring_pos.current.y) * 0.14;
+      if (ring.current) { ring.current.style.left = ring_pos.current.x+'px'; ring.current.style.top = ring_pos.current.y+'px'; }
+      requestAnimationFrame(animate);
+    };
+    window.addEventListener('mousemove', move);
+    animate();
+    return () => window.removeEventListener('mousemove', move);
+  }, []);
+  return (
+    <div className="cur">
+      <div className="cur-dot" ref={dot} style={{position:'fixed',transform:'translate(-50%,-50%)'}}/>
+      <div className="cur-ring" ref={ring} style={{position:'fixed',transform:'translate(-50%,-50%)'}}/>
+    </div>
+  );
+}
+
+function Typing() {
+  const roles = ['Full-Stack Developer','React Developer','UI/UX Enthusiast','Open Source Contributor'];
+  const [text, setText] = useState('');
+  const [ri, setRi] = useState(0);
+  const [del, setDel] = useState(false);
+  const [ci, setCi] = useState(0);
+  useEffect(() => {
+    const role = roles[ri];
+    if (!del) {
+      if (ci < role.length) { const t = setTimeout(()=>{setText(role.slice(0,ci+1));setCi(c=>c+1);},75); return()=>clearTimeout(t); }
+      else { const t = setTimeout(()=>setDel(true),2200); return()=>clearTimeout(t); }
+    } else {
+      if (ci > 0) { const t = setTimeout(()=>{setText(role.slice(0,ci-1));setCi(c=>c-1);},42); return()=>clearTimeout(t); }
+      else { setDel(false); setRi(r=>(r+1)%roles.length); }
+    }
+  }, [text,del,ri,ci]);
+  return (
+    <span style={{background:'linear-gradient(135deg,#a78bfa,#06b6d4)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>
+      {text}<span style={{color:'#a78bfa',WebkitTextFillColor:'#a78bfa',animation:'blink .7s infinite',fontSize:'0.9em'}}>|</span>
+    </span>
+  );
+}
+
+function SkillBar({name, pct, delay=0}) {
+  const ref = useRef(null);
+  const vis = useReveal(ref);
+  return (
+    <div className="skill-row" ref={ref}>
+      <div className="skill-top"><span>{name}</span><span>{pct}%</span></div>
+      <div className="skill-track">
+        <div className="skill-bar" style={{width:vis?pct+'%':'0%',transitionDelay:delay+'ms'}}/>
+      </div>
+    </div>
+  );
+}
+
+function Counter({target}) {
+  const [n, setN] = useState(0);
+  const ref = useRef(null);
+  const vis = useReveal(ref);
+  useEffect(() => {
+    if (!vis) return;
+    let start, raf;
+    const dur = 1800;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts-start)/dur,1);
+      const ease = 1-Math.pow(1-p,3);
+      setN(Math.round(ease*target));
+      if (p<1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return()=>cancelAnimationFrame(raf);
+  },[vis]);
+  return <span ref={ref} className="a-stat-n">{n}</span>;
+}
+
+function Navbar() {
+  const [solid, setSolid] = useState(false);
+  const [active, setActive] = useState('home');
+  useEffect(()=>{
+    const onScroll = ()=>{
+      setSolid(window.scrollY>50);
+      const ids=['home','about','projects','certifications','contact'];
+      for(const id of ids){const el=document.getElementById(id);if(!el)continue;if(el.getBoundingClientRect().top<=100)setActive(id);}
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    return()=>window.removeEventListener('scroll',onScroll);
+  },[]);
+  const scrollTo = id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+  return (
+    <nav className={`nav ${solid?'solid':''}`}>
+      <div className="nav-inner">
+        <a className="nav-logo" href="#home" onClick={e=>{e.preventDefault();scrollTo('home')}}>GR</a>
+        <ul className="nav-items">
+          {NAV_ITEMS.map(item=>{
+            const id=item.toLowerCase().replace(' ','');
+            return(<li className="nav-item" key={id}><a href={`#${id}`} className={active===id?'active':''} onClick={e=>{e.preventDefault();scrollTo(id);}}>{item}</a></li>);
+          })}
+        </ul>
+        <a className="nav-cta" href="#contact" onClick={e=>{e.preventDefault();scrollTo('contact')}}>Hire Me</a>
+      </div>
+    </nav>
+  );
+}
+
+function Hero() {
+  const ref = useRef(null);
+  const vis = useReveal(ref);
+  return (
+    <section id="home" style={{minHeight:'100vh',display:'flex',alignItems:'center',paddingTop:'70px',overflow:'hidden'}}>
+      <div className="container">
+        <div className="hero-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'60px',alignItems:'center'}} ref={ref}>
+          <div className={`fade-up ${vis?'vis':''}`}>
+            <div className="hero-tag"><div className="hero-tag-dot"/>student</div>
+            <h1 className="hero-h1">Crafting<br/><Typing/><br/><span style={{color:'rgba(232,238,255,0.25)'}}>Experiences</span></h1>
+            <p className="hero-sub">Full-Stack Developer who loves building things from scratch. Worked on multiple projects that turn ideas into real, usable products with smooth performance and thoughtful design</p>
+            <div className="hero-btns">
+              <a className="btn-holo" href="#projects" onClick={e=>{e.preventDefault();document.getElementById('projects')?.scrollIntoView({behavior:'smooth'})}}>View Projects <span>→</span></a>
+              <a className="btn-outline" href="#contact" onClick={e=>{e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}>Let's Talk</a>
+            </div>
+            <div className="hero-scroll"><div className="hero-scroll-line"/><span>Scroll to explore</span></div>
+          </div>
+          <div className={`hero-right fade-right ${vis?'vis':''}`} style={{transitionDelay:'200ms'}}>
+            <div style={{position:'relative'}}>
+              <div className="hero-card">
+                <div className="hc-avatar"></div>
+                <div className="hc-name">Govindarajan</div>
+                <div className="hc-role">// Full-Stack Developer</div>
+                <div className="hc-divider"/>
+                <div className="hc-stat-row">
+                  <div className="hc-stat"><div className="hc-stat-n">6+</div><div className="hc-stat-l">Projects</div></div>
+                  <div className="hc-stat"><div className="hc-stat-n">8+</div><div className="hc-stat-l">Certificates</div></div>
+                  <div className="hc-stat"><div className="hc-stat-n">1</div><div className="hc-stat-l">Internship</div></div>
+                </div>
+                <div className="hc-skills">
+                  {[ 'Html&tailwind','React','Node.js','javaScript','Sql','Figma','AWS'].map(s=>(<span className="hc-skill" key={s}>{s}</span>))}
+                </div>
+              </div>
+              <div className="hc-badge" style={{top:'-20px',right:'-30px',animation:'auroraFloat 6s ease-in-out infinite'}}>
+                <div className="hc-badge-dot" style={{background:'#34d399'}}/><span style={{fontFamily:'JetBrains Mono',fontSize:'0.65rem',letterSpacing:'0.06em'}}>Open to Work</span>
+              </div>
+              <div className="hc-badge" style={{bottom:'60px',left:'-40px',animation:'auroraFloat 8s ease-in-out infinite reverse',animationDelay:'-3s'}}>
+                <div className="hc-badge-dot" style={{background:'#a78bfa'}}/><span style={{fontFamily:'JetBrains Mono',fontSize:'0.65rem',letterSpacing:'0.06em'}}>React Developer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  const ref = useRef(null);
+  const vis = useReveal(ref);
+  return (
+    <section id="about" style={{background:'rgba(255,255,255,0.012)'}}>
+      <div className="container" ref={ref}>
+        <div className={`fade-up ${vis?'vis':''}`}><div className="s-label">// 01</div><h2 className="s-title">About <em>Me</em></h2></div>
+        <div className="about-grid">
+          <div className={`about-bio fade-up ${vis?'vis':''}`} style={{transitionDelay:'100ms'}}>
+            <p>I'm a <strong>Full-Stack Developer</strong> with a passion for crafting experiences that live at the intersection of engineering precision and creative vision. I believe great software is invisible — it just works, beautifully.</p>
+            <p>My stack of choice: <strong>HTML, Tailwind CSS, React, SQL, Node.js</strong> — but I adapt to what the project needs. I've shipped everything from design systems to real-time platforms to AI-powered apps.</p>
+            <p>Beyond code, I'm obsessed with typography, motion design, and the psychology of great UI. Every pixel should earn its place.</p>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px',marginTop:'32px'}} className="about-stats-grid">
+              {[{n:2,suffix:'+',l:'Startup Projects'},{n:6,suffix:'+',l:'Projects Shipped'},{n:8,suffix:'',l:'Certifications'},{n:4,suffix:'+',l:'Mentorship Awarded'}].map(s=>(
+                <div className="a-stat" key={s.l}><div><Counter target={s.n}/><span className="a-stat-n" style={{fontSize:'2.2rem'}}>{s.suffix}</span></div><div className="a-stat-l">{s.l}</div></div>
+              ))}
+            </div>
+            <div style={{marginTop:'28px'}}><a className="btn-holo" href="my-cv.pdf" download target="_blank">Download CV <span>↓</span></a></div>
+          </div>
+          <div className={`fade-right ${vis?'vis':''}`} style={{transitionDelay:'200ms'}}>
+            <h3 style={{fontWeight:800,fontSize:'1.1rem',color:'#f0f4ff',marginBottom:'24px',letterSpacing:'-0.02em'}}>Technical Skills</h3>
+            <div className="skill-list">{SKILLS.map((s,i)=><SkillBar key={s.name} name={s.name} pct={s.pct} delay={i*80}/>)}</div>
+            <div className="skill-badges">{SKILL_BADGES.map(b=><span className="s-badge" key={b}>{b}</span>)}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  const ref = useRef(null);
+  const vis = useReveal(ref);
+  return (
+    <section id="projects">
+      <div className="container" ref={ref}>
+        <div className={`fade-up ${vis?'vis':''}`} style={{textAlign:'center'}}>
+          <div className="s-label" style={{justifyContent:'center'}}>// 02</div>
+          <h2 className="s-title" style={{textAlign:'center'}}>Featured <em>Projects</em></h2>
+        </div>
+        <div className="proj-grid">
+          {PROJECTS.map((p,i)=>(
+            <div className={`proj-card fade-up ${vis?'vis':''}`} key={p.name} style={{transitionDelay:`${i*100}ms`}}>
+              <div className="proj-thumb" style={{background:p.bg}}>
+                <img
+                  src={p.imgSrc}
+                  alt={p.name}
+                  className="proj-img"
+                  onError={e => {
+                    e.target.style.display = 'none';
+                    e.target.nextSibling && (e.target.nextSibling.style.display = 'flex');
+                  }}
+                />
+                <div style={{display:'none',position:'absolute',inset:0,alignItems:'center',justifyContent:'center',fontSize:'3.8rem'}}>
+                  {p.emoji || '🚀'}
+                </div>
+                <div className="proj-overlay">
+                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="p-btn p-btn-solid">↗ Live Demo</a>
+                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="p-btn p-btn-ghost">⌥ GitHub</a>
+                </div>
+              </div>
+              <div className="proj-body">
+                <div className="proj-tags">{p.tags.map(t=><span className="proj-tag" key={t}>{t}</span>)}</div>
+                <div className="proj-name">{p.name}</div>
+                <div className="proj-desc">{p.desc}</div>
+                <div className="proj-foot">
+                  <span className="proj-year">{p.year}</span>
+                  <div className="proj-arrow">→</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════════════
+   CERTIFICATIONS with Click → Lightbox + Zoom In/Out
+══════════════════════════════════════════════════════ */
+function CertLightbox({ certs, initialIndex, onClose }) {
+  const [idx, setIdx] = useState(initialIndex);
+  const [zoom, setZoom] = useState(1);
+  const MIN_ZOOM = 0.4, MAX_ZOOM = 3, STEP = 0.25;
+  const cert = certs[idx];
+
+  // Reset zoom when cert changes
+  useEffect(() => { setZoom(1); }, [idx]);
+
+  // Keyboard controls
+  useEffect(() => {
+    const handler = e => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') setIdx(i => (i + 1) % certs.length);
+      if (e.key === 'ArrowLeft')  setIdx(i => (i - 1 + certs.length) % certs.length);
+      if (e.key === '+' || e.key === '=') setZoom(z => Math.min(MAX_ZOOM, parseFloat((z + STEP).toFixed(2))));
+      if (e.key === '-') setZoom(z => Math.max(MIN_ZOOM, parseFloat((z - STEP).toFixed(2))));
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [onClose, certs.length]);
+
+  const imgW = Math.round(600 * zoom);
+
+  return (
+    <div
+      className="lb-overlay open"
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      {/* Top bar */}
+      <div className="lb-topbar">
+        <div className="lb-cert-info">
+          <div className="lb-cert-ico">
+            <img
+              src={CERT_ICONS[cert.iconKey]}
+              alt={cert.issuer}
+              onError={e => { e.target.src = `https://placehold.co/38x38/7c3aed/ffffff?text=${cert.issuer.charAt(0)}`; }}
+            />
+          </div>
+          <div>
+            <div className="lb-cert-name">{cert.name}</div>
+            <div className="lb-cert-sub">{cert.issuer} · {cert.year}</div>
+          </div>
+        </div>
+
+        <div className="lb-controls">
+          {/* Zoom out */}
+          <button className="lb-btn" onClick={() => setZoom(z => Math.max(MIN_ZOOM, parseFloat((z - STEP).toFixed(2))))} title="Zoom out (-)">−</button>
+          {/* Zoom % */}
+          <span className="lb-zoom-pct">{Math.round(zoom * 100)}%</span>
+          {/* Zoom in */}
+          <button className="lb-btn" onClick={() => setZoom(z => Math.min(MAX_ZOOM, parseFloat((z + STEP).toFixed(2))))} title="Zoom in (+)">+</button>
+          {/* Reset */}
+          <button
+            className="lb-btn"
+            onClick={() => setZoom(1)}
+            title="Reset zoom"
+            style={{fontSize:'0.65rem',letterSpacing:'0.06em',fontFamily:"'JetBrains Mono',monospace"}}
+          >1:1</button>
+          {/* Close */}
+          <button className="lb-btn close-btn" onClick={onClose} title="Close (Esc)">✕</button>
+        </div>
+      </div>
+
+      {/* Image stage with prev/next nav */}
+      <div style={{position:'relative',width:'100%',maxWidth:'860px',display:'flex',alignItems:'center'}}>
+        {/* Prev */}
+        <button
+          className="lb-nav-prev"
+          onClick={() => setIdx(i => (i - 1 + certs.length) % certs.length)}
+          title="Previous (←)"
+        >←</button>
+
+        <div className="lb-stage" style={{flex:1}}>
+          {cert.certImg ? (
+            <img
+              className="lb-img"
+              src={cert.certImg}
+              alt={cert.name}
+              style={{width: imgW + 'px'}}
+              onError={e => { e.target.style.display='none'; }}
+              draggable={false}
+            />
+          ) : (
+            <div className="lb-placeholder">
+              <div className="lb-placeholder-icon">🏅</div>
+              <div className="lb-placeholder-title">{cert.name}</div>
+              <div className="lb-placeholder-sub">
+                Add your certificate image URL to the <code style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.78rem',color:'#a78bfa'}}>certImg</code> field<br/>
+                in the <code style={{fontFamily:"'JetBrains Mono',monospace",fontSize:'0.78rem',color:'#a78bfa'}}>CERTS</code> array at the top of the script.
+              </div>
+              <span className="lb-placeholder-code">certImg: 'https://your-image-url.jpg'</span>
+            </div>
+          )}
+        </div>
+
+        {/* Next */}
+        <button
+          className="lb-nav-next"
+          onClick={() => setIdx(i => (i + 1) % certs.length)}
+          title="Next (→)"
+        >→</button>
+      </div>
+
+      {/* Dot navigation */}
+      <div className="lb-dots">
+        {certs.map((_, i) => (
+          <div
+            key={i}
+            className={`lb-dot ${i === idx ? 'active' : ''}`}
+            onClick={() => setIdx(i)}
+          />
+        ))}
+      </div>
+
+      {/* Footer hint */}
+      <div className="lb-footer">
+        ← → navigate &nbsp;·&nbsp; + − zoom &nbsp;·&nbsp; Esc close &nbsp;·&nbsp; click outside to dismiss
+      </div>
+    </div>
+  );
+}
+
+function Certifications() {
+  const ref = useRef(null);
+  const vis = useReveal(ref);
+  const [lbIndex, setLbIndex] = useState(null); // null = closed
+
+  // Prevent body scroll when lightbox open
+  useEffect(() => {
+    if (lbIndex !== null) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [lbIndex]);
+
+  return (
+    <section id="certifications" style={{background:'rgba(255,255,255,0.012)'}}>
+      <div className="container" ref={ref}>
+        <div className={`fade-up ${vis?'vis':''}`} style={{textAlign:'center'}}>
+          <div className="s-label" style={{justifyContent:'center'}}>// 03</div>
+          <h2 className="s-title" style={{textAlign:'center'}}>My <em>Certifications</em></h2>
+        </div>
+        <div className="cert-grid">
+          {CERTS.map((c, i) => (
+            <div
+              className={`cert-card fade-up ${vis?'vis':''}`}
+              key={c.name}
+              style={{transitionDelay:`${i*80}ms`}}
+              onClick={() => setLbIndex(i)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={e => e.key === 'Enter' && setLbIndex(i)}
+              aria-label={`View certificate: ${c.name}`}
+            >
+              <div className="cert-glow"/>
+              <div className="cert-ico">
+                <img
+                  src={CERT_ICONS[c.iconKey]}
+                  alt={c.issuer}
+                  onError={e => {
+                    e.target.src = `https://placehold.co/48x48/7c3aed/ffffff?text=${c.issuer.charAt(0)}`;
+                  }}
+                />
+              </div>
+              <div className="cert-info">
+                <span className="cert-badge-pill">{c.badge}</span>
+                <div className="cert-name">{c.name}</div>
+                <div className="cert-issuer">{c.issuer}</div>
+                <div className="cert-yr">{c.year}</div>
+              </div>
+              <span className="cert-zoom-hint">🔍 click to view</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Lightbox */}
+      {lbIndex !== null && (
+        <CertLightbox
+          certs={CERTS}
+          initialIndex={lbIndex}
+          onClose={() => setLbIndex(null)}
+        />
+      )}
+    </section>
+  );
+}
+
+function Contact() {
+  const ref = useRef(null);
+  const vis = useReveal(ref);
+  const [form, setForm] = useState({name:'',email:'',subject:'',message:''});
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const submit = e => {
+    e.preventDefault();
+    if(!form.name||!form.email||!form.message) return;
+    setLoading(true);
+    setTimeout(()=>{setLoading(false);setSent(true);setForm({name:'',email:'',subject:'',message:''});setTimeout(()=>setSent(false),4000);},1400);
+  };
+  return (
+    <section id="contact">
+      <div className="container" ref={ref}>
+        <div className={`fade-up ${vis?'vis':''}`} style={{textAlign:'center'}}>
+          <div className="s-label" style={{justifyContent:'center'}}>// 04</div>
+          <h2 className="s-title" style={{textAlign:'center'}}>Get In <em>Touch</em></h2>
+        </div>
+        <div className="contact-grid">
+          <div className={`c-info fade-up ${vis?'vis':''}`} style={{transitionDelay:'100ms'}}>
+            <h3>Let's build something extraordinary</h3>
+            <p>Open to freelance projects, full-time roles, and exciting collaborations. I respond within 24 hours.</p>
+            <div className="c-links">
+              {[
+                {icon:'📧',text:'govindarajan1307@gmail.com',href:'mailto:govindarajan1307@gmail.com'},
+                {icon:'💼',text:'linkedin.com/in/govindarajan13',href:'https://www.linkedin.com/in/govindarajan13/'},
+                {icon:'🐙',text:'github.com/Jaran303',href:'https://github.com/Jaran303'},
+                {icon:'📍',text:'Velankanni',href:'#'},
+              ].map(l=>(
+                <a className="c-link" href={l.href} key={l.text} target={l.href.startsWith('http')?'_blank':'_self'} rel="noopener noreferrer">
+                  <div className="c-link-icon">{l.icon}</div><span>{l.text}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <form className={`c-form fade-right ${vis?'vis':''}`} style={{transitionDelay:'200ms'}} onSubmit={submit}>
+            <div className="form-row2">
+              <div className="f-group"><label className="f-label">Name</label><input className="f-input" placeholder="Your name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div>
+              <div className="f-group"><label className="f-label">Email</label><input className="f-input" type="email" placeholder="your@email.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div>
+            </div>
+            <div className="f-group"><label className="f-label">Subject</label><input className="f-input" placeholder="Project inquiry…" value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})}/></div>
+            <div className="f-group"><label className="f-label">Message</label><textarea className="f-textarea" rows={5} placeholder="Tell me about your project…" value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></div>
+            <button type="submit" className="btn-holo" style={{justifyContent:'center',width:'100%',opacity:loading?.7:1}}>{loading?'Sending…':'Send Message →'}</button>
+            <div className={`f-success ${sent?'show':''}`}>✓ Message sent! I'll get back to you soon.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ScrollTop() {
+  const [show, setShow] = useState(false);
+  useEffect(()=>{const h=()=>setShow(window.scrollY>500);window.addEventListener('scroll',h,{passive:true});return()=>window.removeEventListener('scroll',h);},[]);
+  return <button className={`s2t ${show?'show':''}`} onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} aria-label="Scroll to top">↑</button>;
+}
+
+function App() {
+  return (
+    <>
+      <div className="aurora">
+        <div className="aurora-blob ab1"/><div className="aurora-blob ab2"/>
+        <div className="aurora-blob ab3"/><div className="aurora-blob ab4"/>
+      </div>
+      <div className="grid-overlay"/>
+      <div className="noise"/>
+      <Cursor/>
+      <ScrollTop/>
+      <div className="wrap">
+        <Navbar/>
+        <Hero/>
+        <About/>
+        <Projects/>
+        <Certifications/>
+        <Contact/>
+        <footer className="footer">
+          <p>Crafted with ♥ by <span>Govindarajan</span> · {new Date().getFullYear()} · Built with React</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
